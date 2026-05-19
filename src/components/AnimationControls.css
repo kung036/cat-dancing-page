@@ -1,0 +1,93 @@
+@import '../styles/animations.css';
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+/* 메인 토글 버튼 */
+.toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 36px;
+  border: none;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.3s ease;
+  letter-spacing: 0.05em;
+  outline-offset: 3px;
+}
+
+.toggle-btn.playing {
+  background: linear-gradient(135deg, #FF6B9D, #FF9B54);
+  color: white;
+  animation: buttonPulse 1.5s ease-in-out infinite;
+}
+
+.toggle-btn.paused {
+  background: linear-gradient(135deg, #4CAF8A, #45B7AA);
+  color: white;
+}
+
+.toggle-btn:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.toggle-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.toggle-btn:focus-visible {
+  outline: 3px solid #FFD700;
+}
+
+.btn-icon {
+  font-size: 1.2rem;
+}
+
+/* 속도 버튼 그룹 */
+.speed-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.speed-btn {
+  padding: 8px 18px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(4px);
+  outline-offset: 3px;
+}
+
+.speed-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: white;
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+.speed-btn.active {
+  background: linear-gradient(135deg, #FFD700, #FF9B54);
+  border-color: transparent;
+  color: #1a1a2e;
+  font-weight: 700;
+}
+
+.speed-btn:focus-visible {
+  outline: 3px solid #FFD700;
+}
+

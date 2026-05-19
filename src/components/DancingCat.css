@@ -1,0 +1,117 @@
+@import '../styles/animations.css';
+
+.cat-scene {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 340px;
+  height: 400px;
+}
+
+/* 배경 파동 */
+.ripple {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 155, 84, 0.4);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: ripple linear infinite;
+  pointer-events: none;
+}
+
+/* 음표 */
+.musical-note {
+  position: absolute;
+  font-size: 22px;
+  animation: noteFloat ease-in-out infinite;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* 반짝이 */
+.sparkle {
+  position: absolute;
+  animation: sparkle ease-in-out infinite;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* 고양이 래퍼 */
+.cat-wrapper {
+  position: relative;
+  z-index: 5;
+  will-change: transform;
+}
+
+.playing .cat-wrapper {
+  animation: dance ease-in-out infinite;
+}
+
+.paused .cat-wrapper {
+  animation: breathe ease-in-out infinite 2s;
+}
+
+/* 고양이 SVG */
+.cat-svg {
+  width: 200px;
+  height: 240px;
+  filter: drop-shadow(0 8px 20px rgba(255, 107, 53, 0.4));
+  transition: filter 0.3s ease;
+}
+
+.playing .cat-svg {
+  filter: drop-shadow(0 8px 30px rgba(255, 107, 53, 0.7));
+  animation: colorShift 4s linear infinite;
+}
+
+/* 귀 */
+.ear-left {
+  animation: earWiggle ease-in-out infinite;
+}
+
+.ear-right {
+  animation: earWiggle ease-in-out infinite reverse;
+}
+
+/* 눈 깜빡임 */
+.eyes-blink {
+  animation: blink ease-in-out infinite;
+}
+
+/* 팔 */
+.arm-left {
+  animation: sway ease-in-out infinite;
+}
+
+.arm-right {
+  animation: sway ease-in-out infinite reverse;
+}
+
+/* 다리 */
+.leg-left {
+  animation: pawTap ease-in-out infinite;
+}
+
+.leg-right {
+  animation: pawTap ease-in-out infinite;
+  animation-delay: 0.2s;
+}
+
+/* 꼬리 */
+.tail {
+  animation: tailWag ease-in-out infinite;
+}
+
+/* 정지 텍스트 */
+.paused-text {
+  margin-top: 12px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+}
+
